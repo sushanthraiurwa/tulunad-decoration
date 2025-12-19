@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TULUNAD Decorations - Quotation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f5f5f5;
+            padding: 10px;
+        }
+
+        .action-bar {
+            max-width: 900px;
+            margin: 0 auto 15px;
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-add {
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            flex: 1;
+        }
+
+        .btn-print {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+            flex: 2;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border: 3px solid #000;
+        }
+
+        .company-header {
+            text-align: center;
+            padding: 25px 20px;
+            border-bottom: 3px solid #000;
+            background: #fff;
+        }
+
+        .company-header h1 {
+            font-size: 26px;
+            font-weight: bold;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: #000;
+        }
+
+        .company-header p {
+            font-size: 14px;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .quotation-title {
+            text-align: center;
+            padding: 10px;
+            border-bottom: 3px solid #000;
+            background: #f8f9fa;
+            font-weight: bold;
+            font-size: 18px;
+            letter-spacing: 3px;
+        }
+
+        .info-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            border-bottom: 3px solid #000;
+        }
+
+        .client-details {
+            padding: 10px 15px;
+            border-right: 3px solid #000;
+        }
+
+        .client-details p {
+            margin: 3px 0;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .client-details textarea {
+            width: 100%;
+            border: none;
+            padding: 5px 0;
+            font-size: 13px;
+            font-family: Arial;
+            resize: none;
+            min-height: 45px;
+            background: transparent;
+        }
+
+        .date-section {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .date-item {
+            padding: 10px 15px;
+            display: flex;
+            align-items: center;
+            font-size: 13px;
+            border-bottom: 3px solid #000;
+        }
+
+        .date-item:last-child {
+            border-bottom: none;
+        }
+
+        .date-item strong {
+            margin-right: 15px;
+            font-weight: bold;
+            min-width: 85px;
+        }
+
+        .date-item input {
+            border: none;
+            padding: 0;
+            font-size: 13px;
+            flex: 1;
+            background: transparent;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: #000;
+            color: white;
+            font-weight: bold;
+            padding: 12px 8px;
+            text-align: left;
+            border: 2px solid #000;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+
+        th.center {
+            text-align: center;
+        }
+
+        th.right {
+            text-align: right;
+        }
+
+        td {
+            padding: 10px 8px;
+            border: 2px solid #000;
+            font-size: 13px;
+            background: white;
+        }
+
+        .category-row {
+            background: #e9ecef !important;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #dc3545;
+            font-size: 13px;
+        }
+
+        .category-row td {
+            padding: 8px;
+            border: 2px solid #000;
+        }
+
+        td input {
+            width: 100%;
+            border: none;
+            background: transparent;
+            font-size: 13px;
+            padding: 2px;
+            font-family: Arial;
+        }
+
+        .qty-input, .rate-input {
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .amount-col {
+            text-align: right;
+            font-weight: bold;
+            background: #f8f9fa;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .total-section {
+            padding: 20px;
+            text-align: right;
+            border-top: 3px solid #000;
+            background: #f8f9fa;
+        }
+
+        .total-row {
+            font-size: 22px;
+            font-weight: bold;
+            color: #dc3545;
+            margin: 10px 0;
+        }
+
+        .footer-section {
+            padding: 30px 20px;
+            border-top: 3px solid #000;
+        }
+
+        .thank-you {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        .signature-section {
+            display: flex;
+            justify-content: space-between;
+            gap: 40px;
+        }
+
+        .signature-box {
+            flex: 1;
+            text-align: center;
+            padding-top: 50px;
+            border-top: 2px solid #333;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+                background: white;
+            }
+            .action-bar, .delete-btn {
+                display: none !important;
+            }
+            .container {
+                border: 2px solid #000;
+            }
+            input, textarea {
+                border: none !important;
+                background: transparent !important;
+            }
+            th {
+                background: #000 !important;
+                color: white !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 5px;
+            }
+
+            .container {
+                border: 2px solid #000;
+            }
+
+            .company-header h1 {
+                font-size: 20px;
+                letter-spacing: 1px;
+            }
+
+            .company-header {
+                padding: 15px;
+            }
+
+            .info-section {
+                grid-template-columns: 1fr;
+            }
+
+            .client-details {
+                border-right: none;
+                border-bottom: 3px solid #000;
+            }
+
+            th, td {
+                padding: 6px 4px;
+                font-size: 11px;
+            }
+
+            .qty-input, .rate-input {
+                font-size: 12px;
+            }
+
+            .total-row {
+                font-size: 18px;
+            }
+
+            .action-bar {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="action-bar">
+    <button class="btn-add" onclick="addRow()">+ Add Item</button>
+    <button class="btn-print" onclick="window.print()">📥 Download PDF / Print</button>
+</div>
+
+<div class="container">
+    <div class="company-header">
+        <h1>TULUNAD DECORATIONS AND EVENTS</h1>
+        <p>Stage Decoration | Flex Printing | Event Management</p>
+    </div>
+
+    <div class="quotation-title">
+        QUOTATION
+    </div>
+
+    <div class="info-section">
+        <div class="client-details">
+            <p>TO,</p>
+            <textarea id="clientDetails">THE PRINCIPAL
+KPT COLLEGE
+MANGALORE</textarea>
+        </div>
+        <div class="date-section">
+            <div class="date-item">
+                <strong>DATE:</strong>
+                <input type="text" id="quotationDate" value="">
+            </div>
+            <div class="date-item">
+                <strong>QUOTE NO:</strong>
+                <input type="text" id="quoteNo" value="TDE/2025/001">
+            </div>
+        </div>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 5%;">SL</th>
+                <th style="width: 45%;">DESCRIPTION</th>
+                <th class="center" style="width: 10%;">QTY</th>
+                <th class="center" style="width: 12%;">RATE</th>
+                <th class="right" style="width: 15%;">AMOUNT</th>
+                <th style="width: 8%;"></th>
+            </tr>
+        </thead>
+        <tbody id="tableBody">
+            <tr class="category-row">
+                <td colspan="5">STAGE & ARRANGERS</td>
+                <td class="center"><button class="btn-add" style="padding: 5px 10px; font-size: 12px;" onclick="addRowAfter(this)">+</button></td>
+            </tr>
+            <tr>
+                <td class="center">1</td>
+                <td><input type="text" value="Stage 2ft height 20X12"></td>
+                <td><input type="number" class="qty-input" value="1" oninput="calculate()"></td>
+                <td><input type="number" class="rate-input" value="" placeholder="0" oninput="calculate()"></td>
+                <td class="amount-col">0.00</td>
+                <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
+            </tr>
+            <tr>
+                <td class="center">2</td>
+                <td><input type="text" value="Background window screen 120 ft"></td>
+                <td><input type="number" class="qty-input" value="1" oninput="calculate()"></td>
+                <td><input type="number" class="rate-input" value="" placeholder="0" oninput="calculate()"></td>
+                <td class="amount-col">0.00</td>
+                <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
+            </tr>
+            <tr>
+                <td class="center">3</td>
+                <td><input type="text" value="300 Chair Covers"></td>
+                <td><input type="number" class="qty-input" value="300" oninput="calculate()"></td>
+                <td><input type="number" class="rate-input" value="" placeholder="0" oninput="calculate()"></td>
+                <td class="amount-col">0.00</td>
+                <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
+            </tr>
+            <tr class="category-row">
+                <td colspan="5">DECORATION & FLEX</td>
+                <td class="center"><button class="btn-add" style="padding: 5px 10px; font-size: 12px;" onclick="addRowAfter(this)">+</button></td>
+            </tr>
+            <tr>
+                <td class="center">4</td>
+                <td><input type="text" value="Stage Banner"></td>
+                <td><input type="number" class="qty-input" value="2" oninput="calculate()"></td>
+                <td><input type="number" class="rate-input" value="" placeholder="0" oninput="calculate()"></td>
+                <td class="amount-col">0.00</td>
+                <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
+            </tr>
+            <tr class="category-row">
+                <td colspan="5">TRANSPORT</td>
+                <td class="center"><button class="btn-add" style="padding: 5px 10px; font-size: 12px;" onclick="addRowAfter(this)">+</button></td>
+            </tr>
+            <tr>
+                <td class="center">5</td>
+                <td><input type="text" value="Transportation Charges"></td>
+                <td><input type="number" class="qty-input" value="1" oninput="calculate()"></td>
+                <td><input type="number" class="rate-input" value="" placeholder="0" oninput="calculate()"></td>
+                <td class="amount-col">0.00</td>
+                <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="total-section">
+        <div class="total-row">
+            GRAND TOTAL: ₹ <span id="grandTotal">0.00</span>
+        </div>
+    </div>
+
+    <div class="footer-section">
+        <div class="thank-you">
+            Thank you for choosing TULUNAD Decorations and Events
+        </div>
+    </div>
+</div>
+
+<script>
+    // Set today's date
+    const today = new Date();
+    const dateStr = today.getDate().toString().padStart(2, '0') + '-' + 
+                    (today.getMonth() + 1).toString().padStart(2, '0') + '-' + 
+                    today.getFullYear();
+    document.getElementById('quotationDate').value = dateStr;
+
+    let rowCounter = 6;
+
+    function addRowAfter(btn) {
+        const categoryRow = btn.closest('tr');
+        const tbody = document.getElementById('tableBody');
+        const newRow = document.createElement('tr');
+        newRow.innerHTML = `
+            <td class="center">${rowCounter++}</td>
+            <td><input type="text" placeholder="Item Description"></td>
+            <td><input type="number" class="qty-input" value="1" oninput="calculate()"></td>
+            <td><input type="number" class="rate-input" value="" placeholder="0" oninput="calculate()"></td>
+            <td class="amount-col">0.00</td>
+            <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
+        `;
+        
+        // Insert after the category row
+        categoryRow.insertAdjacentElement('afterend', newRow);
+        updateSerialNumbers();
+    }
+
+    function addRow() {
+        const tbody = document.getElementById('tableBody');
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td class="center">${rowCounter++}</td>
+            <td><input type="text" placeholder="Item Description"></td>
+            <td><input type="number" class="qty-input" value="1" oninput="calculate()"></td>
+            <td><input type="number" class="rate-input" value="" placeholder="0" oninput="calculate()"></td>
+            <td class="amount-col">0.00</td>
+            <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
+        `;
+        tbody.appendChild(row);
+    }
+
+    function removeRow(btn) {
+        const row = btn.closest('tr');
+        row.remove();
+        updateSerialNumbers();
+        calculate();
+    }
+
+    function updateSerialNumbers() {
+        const rows = document.querySelectorAll('#tableBody tr:not(.category-row)');
+        let counter = 1;
+        rows.forEach(row => {
+            const firstCell = row.querySelector('td:first-child');
+            firstCell.textContent = counter++;
+        });
+        rowCounter = counter;
+    }
+
+    function calculate() {
+        let grandTotal = 0;
+        const rows = document.querySelectorAll('#tableBody tr:not(.category-row)');
+        
+        rows.forEach(row => {
+            const qtyInput = row.querySelector('.qty-input');
+            const rateInput = row.querySelector('.rate-input');
+            const amountCell = row.querySelector('.amount-col');
+            
+            if (qtyInput && rateInput && amountCell) {
+                const qty = parseFloat(qtyInput.value) || 0;
+                const rate = parseFloat(rateInput.value) || 0;
+                const total = qty * rate;
+                amountCell.textContent = total.toFixed(2);
+                grandTotal += total;
+            }
+        });
+        
+        document.getElementById('grandTotal').textContent = grandTotal.toLocaleString('en-IN', {
+            minimumFractionDigits: 2,
+            maximumFractionDigits: 2
+        });
+    }
+
+    // Initial calculation
+    calculate();
+</script>
+
+</body>
+</html>
