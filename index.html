@@ -358,8 +358,10 @@
 
 <div class="container">
     <div class="company-header">
-        <h1>TULUNAD DECORATIONS AND EVENTS</h1>
-        <p>Stage Decoration | Flex Printing | Event Management</p>
+        <h1 contenteditable="true" id="companyName">
+    TULUNAD DECORATIONS AND EVENTS
+</h1>
+        <p contenteditable="true">Stage Decoration | Flex Printing | Event Management</p>
         <div id="companyPhoneDisplay" style="display:none; margin-top:8px;">
     📞 <span id="phoneText"></span>
 </div>
@@ -425,7 +427,7 @@ MANGALORE</textarea>
         </thead>
         <tbody id="tableBody">
             <tr class="category-row">
-                <td colspan="5">STAGE & ARRANGERS</td>
+                <td colspan="5" contenteditable="true">STAGE & ARRANGERS</td>
                 <td class="center"><button class="btn-add" style="padding: 5px 10px; font-size: 12px;" onclick="addRowAfter(this)">+</button></td>
             </tr>
             <tr>
@@ -453,7 +455,7 @@ MANGALORE</textarea>
                 <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
             </tr>
             <tr class="category-row">
-                <td colspan="5">DECORATION & FLEX</td>
+                <td colspan="5" contenteditable="true">DECORATION & FLEX</td>
                 <td class="center"><button class="btn-add" style="padding: 5px 10px; font-size: 12px;" onclick="addRowAfter(this)">+</button></td>
             </tr>
             <tr>
@@ -465,7 +467,7 @@ MANGALORE</textarea>
                 <td class="center"><button class="delete-btn" onclick="removeRow(this)">×</button></td>
             </tr>
             <tr class="category-row">
-                <td colspan="5">TRANSPORT</td>
+                <td colspan="5" contenteditable="true">TRANSPORT</td>
                 <td class="center"><button class="btn-add" style="padding: 5px 10px; font-size: 12px;" onclick="addRowAfter(this)">+</button></td>
             </tr>
             <tr>
@@ -487,8 +489,11 @@ MANGALORE</textarea>
 
     <div class="footer-section">
         <div class="thank-you">
-            Thank you for choosing TULUNAD Decorations and Events
-        </div>
+    Thank you for choosing
+    <span id="thankYouCompany">
+        TULUNAD DECORATIONS AND EVENTS
+    </span>
+</div>
     </div>
 </div>
 
@@ -501,6 +506,14 @@ MANGALORE</textarea>
     document.getElementById('quotationDate').value = dateStr;
 
     let rowCounter = 6;
+
+    const companyName =
+document.getElementById("companyName");
+
+companyName.addEventListener("input", () => {
+    document.getElementById("thankYouCompany").textContent =
+        companyName.textContent;
+});
 
     function addRowAfter(btn) {
         const categoryRow = btn.closest('tr');
