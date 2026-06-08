@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TULUNAD Decorations - Quotation</title>
+    <title>TULUNAD Decorations and Events</title>
     <style>
         * {
             margin: 0;
@@ -271,6 +271,9 @@
             .action-bar, .delete-btn {
                 display: none !important;
             }
+            .no-print {
+    display: none !important;
+}
             .container {
                 border: 2px solid #000;
             }
@@ -330,6 +333,20 @@
                 flex-direction: column;
             }
         }
+
+
+        .document-selector {
+    padding: 15px;
+    text-align: center;
+    background: #f8f9fa;
+    border-bottom: 2px solid #000;
+}
+
+.document-selector select {
+    padding: 8px 15px;
+    font-size: 14px;
+    margin-left: 10px;
+}
     </style>
 </head>
 <body>
@@ -343,11 +360,38 @@
     <div class="company-header">
         <h1>TULUNAD DECORATIONS AND EVENTS</h1>
         <p>Stage Decoration | Flex Printing | Event Management</p>
+        <div id="companyPhoneDisplay" style="display:none; margin-top:8px;">
+    📞 <span id="phoneText"></span>
+</div>
     </div>
 
-    <div class="quotation-title">
-        QUOTATION
-    </div>
+   <div class="document-selector no-print">
+    <label><strong>Document Type:</strong></label>
+    <select id="documentType" onchange="changeDocumentType()">
+        <option value="quotation">Quotation</option>
+        <option value="invoice">Invoice</option>
+    </select>
+</div>
+<div class="document-selector no-print">
+
+    <label>
+        <input type="checkbox"
+               id="showCompanyPhone"
+               onchange="toggleCompanyPhone()">
+        Show Company Phone Number
+    </label>
+
+    <input type="text"
+           id="companyPhoneInput"
+           placeholder="Enter Company Phone Number"
+           style="margin-left:10px;padding:5px;display:none;"
+           oninput="updatePhoneNumber()">
+
+</div>
+
+    <div class="quotation-title" id="documentTitle">
+    QUOTATION
+</div>
 
     <div class="info-section">
         <div class="client-details">
@@ -362,9 +406,9 @@ MANGALORE</textarea>
                 <input type="text" id="quotationDate" value="">
             </div>
             <div class="date-item">
-                <strong>QUOTE NO:</strong>
-                <input type="text" id="quoteNo" value="TDE/2025/001">
-            </div>
+    <strong id="numberLabel">QUOTE NO:</strong>
+    <input type="text" id="quoteNo" value="TDE/2025/001">
+</div>
         </div>
     </div>
 
@@ -490,6 +534,29 @@ MANGALORE</textarea>
         tbody.appendChild(row);
     }
 
+    function togglePhoneField() {
+
+    const phoneChecked =
+        document.getElementById("showPhone").checked;
+
+    document.getElementById("phoneRow").style.display =
+        phoneChecked ? "flex" : "none";
+}
+
+    function changeDocumentType() {
+    const type = document.getElementById('documentType').value;
+    const title = document.getElementById('documentTitle');
+    const label = document.getElementById('numberLabel');
+
+    if(type === 'invoice'){
+        title.textContent = 'INVOICE';
+        label.textContent = 'INVOICE NO:';
+    } else {
+        title.textContent = 'QUOTATION';
+        label.textContent = 'QUOTE NO:';
+    }
+}
+
     function removeRow(btn) {
         const row = btn.closest('tr');
         row.remove();
@@ -506,6 +573,32 @@ MANGALORE</textarea>
         });
         rowCounter = counter;
     }
+
+    function toggleCompanyPhone() {
+
+    const checkbox =
+        document.getElementById("showCompanyPhone");
+
+    const input =
+        document.getElementById("companyPhoneInput");
+
+    const display =
+        document.getElementById("companyPhoneDisplay");
+
+    if (checkbox.checked) {
+        input.style.display = "inline-block";
+        display.style.display = "block";
+    } else {
+        input.style.display = "none";
+        display.style.display = "none";
+    }
+}
+
+function updatePhoneNumber() {
+
+    document.getElementById("phoneText").textContent =
+        document.getElementById("companyPhoneInput").value;
+}
 
     function calculate() {
         let grandTotal = 0;
@@ -530,6 +623,8 @@ MANGALORE</textarea>
             maximumFractionDigits: 2
         });
     }
+
+
 
     // Initial calculation
     calculate();
